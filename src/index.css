@@ -1,0 +1,67 @@
+:root {
+  /* ---- SUN68 summer / Mediterranean palette ---- */
+  --ivory: #faf5ec;
+  --warm-white: #fffdf8;
+  --sand: #efe5d3;
+  --light-sand: #f5ecdd;
+  --beige: #e6d8c2;
+  --stone: #d9ccb7;
+  --stone-deep: #c9b89c;
+  --champagne: #e4cfa6;
+  --champagne-soft: #efe0c4;
+  --gold: #bd9a60;
+  --gold-deep: #a07c44;
+  --cocoa: #4a3f30;
+  --ink: #3a3024;
+  --muted: #8c7f6b;
+
+  --shadow-soft: 0 18px 45px -20px rgba(74, 63, 48, 0.45);
+  --radius: 22px;
+
+  --sans: 'Heebo', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

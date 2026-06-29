@@ -1,0 +1,576 @@
+/* ============================================================
+   SUN68 — premium summer hologram hero
+   ============================================================ */
+
+/* ---------- page shell + atmosphere ---------- */
+.pageShell {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 78% 8%, var(--warm-white) 0%, transparent 55%),
+    radial-gradient(130% 120% at 18% 100%, var(--sand) 0%, transparent 60%),
+    linear-gradient(170deg, var(--ivory) 0%, var(--light-sand) 45%, var(--beige) 100%);
+}
+
+/* warm sunlight pool, top-right */
+.pageGlow {
+  position: absolute;
+  top: -22%;
+  inset-inline-end: -12%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 760px;
+  max-height: 760px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 250, 238, 0.9) 0%,
+    rgba(244, 224, 188, 0.4) 38%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* blurred palm frond shadows */
+.palmShadow {
+  position: absolute;
+  width: 46vw;
+  max-width: 560px;
+  color: rgba(120, 96, 58, 0.16);
+  filter: blur(7px);
+  pointer-events: none;
+  z-index: 0;
+}
+.palmShadow .frondSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.palmShadow--right {
+  top: -8%;
+  inset-inline-end: -6%;
+  transform: rotate(8deg);
+}
+.palmShadow--left {
+  bottom: -14%;
+  inset-inline-start: -10%;
+  transform: rotate(196deg) scale(0.9);
+  opacity: 0.7;
+}
+
+/* ---------- hero layout ---------- */
+.heroSection {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 84px) clamp(20px, 5vw, 72px);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.heroInner {
+  /* force text-left / viewer-right regardless of RTL document flow */
+  direction: ltr;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+/* ---------- editorial text ---------- */
+.heroText {
+  text-align: right;
+}
+
+.brandLabel {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  color: var(--gold-deep);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(160, 124, 68, 0.3);
+}
+
+.heroTitle {
+  margin: 22px 0 0;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.heroSubtitle {
+  margin: 20px 0 0;
+  font-size: clamp(18px, 2.1vw, 23px);
+  font-weight: 500;
+  color: var(--cocoa);
+  max-width: 30ch;
+  margin-inline-start: auto;
+}
+
+.heroSupport {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.heroActions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: flex-end;
+}
+
+.primaryButton,
+.secondaryButton {
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease,
+    border-color 0.25s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryButton {
+  color: #fff7ea;
+  border: 0;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  box-shadow: 0 16px 30px -14px rgba(160, 124, 68, 0.85);
+}
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 38px -14px rgba(160, 124, 68, 0.95);
+}
+
+.secondaryButton {
+  color: var(--cocoa);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(160, 124, 68, 0.35);
+  backdrop-filter: blur(6px);
+}
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(160, 124, 68, 0.6);
+}
+
+/* ============================================================
+   product viewer
+   ============================================================ */
+.viewerShell {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+}
+
+.viewerStage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  border-radius: 32px;
+  outline: none;
+  perspective: 1200px;
+  touch-action: pan-y; /* keep vertical scroll, capture horizontal drag */
+  cursor: grab;
+}
+.viewerStage:active {
+  cursor: grabbing;
+}
+.viewerStage:focus-visible {
+  box-shadow: 0 0 0 3px rgba(189, 154, 96, 0.5);
+}
+
+/* 1. background atmosphere inside the stage */
+.viewerAtmosphere {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(60% 50% at 50% 32%, rgba(255, 253, 247, 0.85) 0%, transparent 70%),
+    radial-gradient(75% 60% at 50% 78%, rgba(233, 214, 180, 0.55) 0%, transparent 72%);
+  z-index: 1;
+}
+
+/* ---------- 2-4. hologram pedestal ---------- */
+.pedestalWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* soft ambient glow pooling at the base */
+.ambientGlow {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 34%;
+  background: radial-gradient(
+    50% 60% at 50% 60%,
+    rgba(245, 226, 190, 0.8) 0%,
+    rgba(231, 207, 166, 0.35) 45%,
+    transparent 75%
+  );
+  filter: blur(12px);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* transparent champagne beam, wider at the bottom */
+.hologramBeam {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  width: 48%;
+  height: 60%;
+  overflow: hidden;
+  clip-path: polygon(30% 100%, 70% 100%, 60% 0%, 40% 0%);
+  background:
+    linear-gradient(
+      to top,
+      rgba(255, 252, 244, 0.5) 0%,
+      rgba(236, 220, 190, 0.28) 35%,
+      rgba(244, 247, 250, 0.12) 70%,
+      transparent 100%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* very subtle scan lines drifting up the beam */
+.beamScan {
+  position: absolute;
+  inset: -20% 0;
+  background: repeating-linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 5px,
+    rgba(255, 255, 255, 0.16) 6px,
+    rgba(255, 255, 255, 0) 7px
+  );
+  animation: scanMove 5.5s linear infinite;
+  opacity: 0.5;
+}
+
+/* travertine stone pedestal */
+.pedestalBase {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(80% 120% at 50% 0%, #fbf4e7 0%, #ece0cb 40%, #d8c7a9 100%);
+  box-shadow:
+    0 22px 36px -14px rgba(74, 63, 48, 0.4),
+    inset 0 3px 6px rgba(255, 255, 255, 0.7),
+    inset 0 -8px 14px rgba(150, 130, 98, 0.4);
+}
+
+/* faint stone top surface sheen */
+.pedestalTop {
+  position: absolute;
+  left: 50%;
+  top: -2%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(
+    60% 80% at 50% 35%,
+    rgba(255, 255, 255, 0.55) 0%,
+    transparent 70%
+  );
+}
+
+/* thin glowing ring near the top edge of the pedestal */
+.pedestalRing {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 58%;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 226, 190, 0.9);
+  box-shadow:
+    0 0 14px 2px rgba(238, 216, 176, 0.7),
+    inset 0 0 10px rgba(255, 245, 222, 0.6);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* ---------- 5. floating shadow (between shoe and pedestal) ---------- */
+.floatingShadow {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(86, 70, 46, 0.4) 0%,
+    rgba(86, 70, 46, 0.18) 55%,
+    transparent 78%
+  );
+  filter: blur(7px);
+  z-index: 3;
+  animation: shadowPulse 5s ease-in-out infinite;
+}
+
+/* ---------- 6. floating shoe ---------- */
+.floatingProduct {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  width: 88%;
+  height: 64%;
+  z-index: 4;
+  animation: floatY 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.floatingImage {
+  position: absolute;
+  inset: 0;
+}
+
+.shoeImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  /* transparent cut-outs — soft cast shadow for depth */
+  filter: drop-shadow(0 14px 18px rgba(74, 63, 48, 0.16));
+}
+.shoeImg--active {
+  opacity: 1;
+}
+
+/* ---------- 7. UI controls ---------- */
+.navArrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 124, 68, 0.25);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--cocoa);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px -12px rgba(74, 63, 48, 0.45);
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+.navArrow:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-50%) scale(1.07);
+}
+.navArrow--prev {
+  inset-inline-start: 6px;
+}
+.navArrow--next {
+  inset-inline-end: 6px;
+}
+
+/* angle pill controls */
+.angleControls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.angleButton {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 124, 68, 0.28);
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.angleButton:hover {
+  color: var(--cocoa);
+  border-color: rgba(160, 124, 68, 0.55);
+  transform: translateY(-1px);
+}
+.angleButtonActive,
+.angleButtonActive:hover {
+  color: #fff7ea;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 20px -10px rgba(160, 124, 68, 0.8);
+}
+
+/* ---------- loading + fallback ---------- */
+.loadingState {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--muted);
+}
+.loadingSpinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(160, 124, 68, 0.25);
+  border-top-color: var(--gold-deep);
+  animation: spin 0.9s linear infinite;
+}
+.loadingText {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.fallbackState {
+  position: absolute;
+  inset: 12% 10%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--cocoa);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(160, 124, 68, 0.45);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+@keyframes shadowPulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.84);
+    opacity: 0.22;
+  }
+}
+@keyframes scanMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(14px);
+  }
+}
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   responsive
+   ============================================================ */
+@media (max-width: 980px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    direction: rtl;
+    gap: clamp(24px, 6vw, 40px);
+    justify-items: center;
+  }
+  .heroText {
+    text-align: center;
+    order: 1;
+  }
+  .heroSubtitle {
+    margin-inline: auto;
+  }
+  .heroActions {
+    justify-content: center;
+  }
+  .viewerShell {
+    order: 2;
+    width: 100%;
+  }
+  .palmShadow {
+    width: 70vw;
+  }
+}
+
+@media (max-width: 540px) {
+  .viewerStage {
+    max-width: 100%;
+  }
+  .navArrow {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+  }
+  .heroActions {
+    width: 100%;
+  }
+  .primaryButton,
+  .secondaryButton {
+    flex: 1 1 auto;
+  }
+}
